@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcProgress";
+
+package progress;
+
+service progress {
+  rpc ShowLiveProgress (Empty) returns (stream TimeLeft);
+}
+
+message Empty {
+}
+
+message TimeLeft {
+  int32 minutes_left = 1;
+}
